@@ -4,3 +4,44 @@
 @media(max-width:470px){.grid-4,.grid-3,.grid-2{grid-template-columns:1fr 1fr;gap:9px}.stat-card{padding:13px;min-height:86px}.stat-icon{width:34px;height:34px}.stat-card strong{font-size:19px}.recommend-flight{font-size:26px}.recommend-details{gap:7px}.metric{padding:8px}.bar-row{grid-template-columns:85px 1fr 28px}.flow-step{min-width:95px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+/* Keep per-alert actions aligned at the far right of each alert row. */
+.alert-item {
+    align-items: center;
+}
+
+.alert-item > div {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.alert-item > .btn,
+.alert-read-state {
+    flex: 0 0 auto;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.alert-read-state {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 6px 9px;
+}
+
+@media (max-width: 560px) {
+    .alert-item {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .alert-item > div {
+        flex-basis: calc(100% - 90px);
+    }
+
+    .alert-item > .btn,
+    .alert-read-state {
+        margin-left: auto;
+    }
+}
