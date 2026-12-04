@@ -1,2 +1,133 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1220"><title>Priority Queue · RUNWAYIQ</title><link rel="stylesheet" href="queue.css"><script src="queue.js" defer></script></head><body><div class="app-shell"><aside class="sidebar"><a class="brand" href="../../index.html"><img src="../../assets/icons/runwayiq-mark.svg" alt="RUNWAYIQ"><span class="brand-copy"><strong>RUNWAYIQ</strong><small>SMART AIRPORT OPS</small></span></a><div class="nav-label">OPERATIONS</div><nav class="nav-list"><a class="nav-link " href="../../index.html"><span class="nav-icon">⌂</span><span class="nav-text">Dashboard</span></a><a class="nav-link " href="../flights/flights.html"><span class="nav-icon">✈</span><span class="nav-text">Flights &amp; Schedule</span></a><a class="nav-link " href="../aircraft/aircraft.html"><span class="nav-icon">◎</span><span class="nav-text">Aircraft Tracking</span></a><a class="nav-link " href="../runway/runway.html"><span class="nav-icon">▤</span><span class="nav-text">Runway Monitor</span></a><a class="nav-link active" href="../queue/queue.html"><span class="nav-icon">☷</span><span class="nav-text">Priority Queue</span></a><a class="nav-link " href="../alerts/alerts.html"><span class="nav-icon">♧</span><span class="nav-text">Alerts & Notifications</span></a><a class="nav-link " href="../reports/reports.html"><span class="nav-icon">▥</span><span class="nav-text">Reports & Analytics</span></a><a class="nav-link " href="../airport/airport.html"><span class="nav-icon">⌖</span><span class="nav-text">Airport Overview</span></a><a class="nav-link " href="../settings/settings.html"><span class="nav-icon">⚙</span><span class="nav-text">Settings</span></a></nav><div class="nav-bottom"><a class="nav-link" href="../controller-profile/controller-profile.html"><span class="nav-icon">◉</span><span class="nav-text">Controller Profile</span></a><a class="nav-link" href="../login/login.html"><span class="nav-icon">↪</span><span class="nav-text">Logout</span></a></div></aside><main class="main"><header class="topbar"><div class="topbar-title"><strong>Priority Queue</strong>Swarrnim International Airport · Runway 09L</div><div class="top-actions"><input class="search-mini" id="globalSearch" placeholder="⌕  Search flights..." aria-label="Search flights"><a class="icon-btn" href="../alerts/alerts.html" aria-label="Alerts">♧<span class="badge-count" id="unreadCount">3</span></a><a class="profile-chip" href="../controller-profile/controller-profile.html"><span class="avatar">AP</span><span class="profile-copy">Aarav Patel<small>Tower ATC · 09L</small></span></a></div></header><section class="content"><div class="page-heading"><div><div class="eyebrow">RUNWAY 09L · OPERATIONS</div><h1>Priority Queue</h1><p>One airport · one physical runway · one shared request queue</p></div><div class="heading-actions"><button class="btn btn-secondary" id="resetQueue">↻ Reset queue</button><button class="btn btn-primary" id="queueSim">▶ Simulate next</button></div></div>
-<div class="grid grid-4"><div class="card stat-card"><span class="stat-icon">✈</span><div><strong id="qCount">8</strong><span>Waiting aircraft</span></div></div><div class="card stat-card"><span class="stat-icon">!</span><div><strong>1</strong><span>Critical</span></div></div><div class="card stat-card"><span class="stat-icon">↑</span><div><strong>2</strong><span>High priority</span></div></div><div class="card stat-card"><span class="stat-icon">✓</span><div><strong>3</strong><span>Ready departures</span></div></div></div><div class="card section-gap"><div class="card-header"><div><h2>Runway 09L · shared priority queue</h2><p>Choose a row to inspect why it is placed there</p></div><select class="select" id="queueFilter"><option value="all">All requests</option><option>Landing</option><option>Takeoff</option></select></div><div class="table-wrap"><table><thead><tr><th>Position</th><th>Flight</th><th>Size</th><th>Operation</th><th>Air time</th><th>Waiting</th><th>Remaining hold</th><th>Priority</th><th>Queue controls</th></tr></thead><tbody id="queueRows"></tbody></table></div></div><div class="grid grid-2 section-gap"><div class="card"><div class="card-header"><div><div class="eyebrow">NEXT AIRCRAFT RECOMMENDATION</div><h2 id="queueRecommend">AI-204</h2></div><span class="pill critical">CRITICAL</span></div><p>Limited illustrative holding time makes this request the first aircraft to review.</p><div class="recommend-details"><div class="metric"><span>Waiting time</span><strong>8 minutes</strong></div><div class="metric"><span>Remaining hold</span><strong>4 minutes</strong></div></div></div><div class="card"><div class="card-header"><h2>Why this aircraft first?</h2></div><p id="queueReason" class="notice">AI-204 has only 4 minutes of estimated holding time remaining, the lowest among the landing aircraft shown.</p><p class="muted">Aircraft size informs occupancy estimates. The size category does not automatically raise priority.</p></div></div><footer class="footer-note">RUNWAYIQ · Swarrnim International Airport · Runway 09L <span style="float:right">Educational frontend simulator · Demonstration values only</span></footer></section></main></div></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0B1220">
+    <title>Priority Queue · RUNWAYIQ</title>
+    <link rel="stylesheet" href="queue.css">
+    <script src="queue.js" defer></script>
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar"><a class="brand" href="../../index.html"><img src="../../assets/icons/runwayiq-mark.svg"
+                    alt="RUNWAYIQ"><span class="brand-copy"><strong>RUNWAYIQ</strong><small>SMART AIRPORT
+                        OPS</small></span></a>
+            <div class="nav-label">OPERATIONS</div>
+            <nav class="nav-list"><a class="nav-link " href="../../index.html"><span class="nav-icon">⌂</span><span
+                        class="nav-text">Dashboard</span></a><a class="nav-link " href="../flights/flights.html"><span
+                        class="nav-icon">✈</span><span class="nav-text">Flights &amp; Schedule</span></a><a
+                    class="nav-link " href="../aircraft/aircraft.html"><span class="nav-icon">◎</span><span
+                        class="nav-text">Aircraft Tracking</span></a><a class="nav-link "
+                    href="../runway/runway.html"><span class="nav-icon">▤</span><span class="nav-text">Runway
+                        Monitor</span></a><a class="nav-link active" href="../queue/queue.html"><span
+                        class="nav-icon">☷</span><span class="nav-text">Priority Queue</span></a><a class="nav-link "
+                    href="../alerts/alerts.html"><span class="nav-icon">♧</span><span class="nav-text">Alerts &
+                        Notifications</span></a><a class="nav-link " href="../reports/reports.html"><span
+                        class="nav-icon">▥</span><span class="nav-text">Reports & Analytics</span></a><a
+                    class="nav-link " href="../airport/airport.html"><span class="nav-icon">⌖</span><span
+                        class="nav-text">Airport Overview</span></a><a class="nav-link "
+                    href="../settings/settings.html"><span class="nav-icon">⚙</span><span
+                        class="nav-text">Settings</span></a></nav>
+            <div class="nav-bottom"><a class="nav-link" href="../controller-profile/controller-profile.html"><span
+                        class="nav-icon">◉</span><span class="nav-text">Controller Profile</span></a><a class="nav-link"
+                    href="../login/login.html"><span class="nav-icon">↪</span><span class="nav-text">Logout</span></a>
+            </div>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-title"><strong>Priority Queue</strong>Swarrnim International Airport · Runway 09L
+                </div>
+                <div class="top-actions"><input class="search-mini" id="globalSearch" placeholder="⌕  Search flights..."
+                        aria-label="Search flights"><a class="icon-btn" href="../alerts/alerts.html"
+                        aria-label="Alerts">♧<span class="badge-count" id="unreadCount">3</span></a><a
+                        class="profile-chip" href="../controller-profile/controller-profile.html"><span
+                            class="avatar">AP</span><span class="profile-copy">Aarav Patel<small>Tower ATC ·
+                                09L</small></span></a></div>
+            </header>
+            <section class="content">
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow">RUNWAY 09L · OPERATIONS</div>
+                        <h1>Priority Queue</h1>
+                        <p>One airport · one physical runway · one shared request queue</p>
+                    </div>
+                    <div class="heading-actions"><button class="btn btn-secondary" id="resetQueue">↻ Reset
+                            queue</button><button class="btn btn-primary" id="queueSim">▶ Simulate next</button></div>
+                </div>
+                <div class="grid grid-4">
+                    <div class="card stat-card"><span class="stat-icon">✈</span>
+                        <div><strong id="qCount">8</strong><span>Waiting aircraft</span></div>
+                    </div>
+                    <div class="card stat-card"><span class="stat-icon">!</span>
+                        <div><strong>1</strong><span>Critical</span></div>
+                    </div>
+                    <div class="card stat-card"><span class="stat-icon">↑</span>
+                        <div><strong>2</strong><span>High priority</span></div>
+                    </div>
+                    <div class="card stat-card"><span class="stat-icon">✓</span>
+                        <div><strong>3</strong><span>Ready departures</span></div>
+                    </div>
+                </div>
+                <div class="card section-gap">
+                    <div class="card-header">
+                        <div>
+                            <h2>Runway 09L · shared priority queue</h2>
+                            <p>Choose a row to inspect why it is placed there</p>
+                        </div><select class="select" id="queueFilter">
+                            <option value="all">All requests</option>
+                            <option>Landing</option>
+                            <option>Takeoff</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Position</th>
+                                    <th>Flight</th>
+                                    <th>Size</th>
+                                    <th>Operation</th>
+                                    <th>Air time</th>
+                                    <th>Waiting</th>
+                                    <th>Remaining hold</th>
+                                    <th>Priority</th>
+                                    <th>Queue controls</th>
+                                </tr>
+                            </thead>
+                            <tbody id="queueRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="grid grid-2 section-gap">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="eyebrow">NEXT AIRCRAFT RECOMMENDATION</div>
+                                <h2 id="queueRecommend">AI-204</h2>
+                            </div><span class="pill critical">CRITICAL</span>
+                        </div>
+                        <p>Limited illustrative holding time makes this request the first aircraft to review.</p>
+                        <div class="recommend-details">
+                            <div class="metric"><span>Waiting time</span><strong>8 minutes</strong></div>
+                            <div class="metric"><span>Remaining hold</span><strong>4 minutes</strong></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Why this aircraft first?</h2>
+                        </div>
+                        <p id="queueReason" class="notice">AI-204 has only 4 minutes of estimated holding time
+                            remaining, the lowest among the landing aircraft shown.</p>
+                        <p class="muted">Aircraft size informs occupancy estimates. The size category does not
+                            automatically raise priority.</p>
+                    </div>
+                </div>
+                
+        </main>
+    </div>
+</body>
+
+</html>

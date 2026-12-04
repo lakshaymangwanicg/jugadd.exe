@@ -1,2 +1,108 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1220"><title>Airport Overview · RUNWAYIQ</title><link rel="stylesheet" href="airport.css"><script src="airport.js" defer></script></head><body><div class="app-shell"><aside class="sidebar"><a class="brand" href="../../index.html"><img src="../../assets/icons/runwayiq-mark.svg" alt="RUNWAYIQ"><span class="brand-copy"><strong>RUNWAYIQ</strong><small>SMART AIRPORT OPS</small></span></a><div class="nav-label">OPERATIONS</div><nav class="nav-list"><a class="nav-link " href="../../index.html"><span class="nav-icon">⌂</span><span class="nav-text">Dashboard</span></a><a class="nav-link " href="../flights/flights.html"><span class="nav-icon">✈</span><span class="nav-text">Flights &amp; Schedule</span></a><a class="nav-link " href="../aircraft/aircraft.html"><span class="nav-icon">◎</span><span class="nav-text">Aircraft Tracking</span></a><a class="nav-link " href="../runway/runway.html"><span class="nav-icon">▤</span><span class="nav-text">Runway Monitor</span></a><a class="nav-link " href="../queue/queue.html"><span class="nav-icon">☷</span><span class="nav-text">Priority Queue</span></a><a class="nav-link " href="../alerts/alerts.html"><span class="nav-icon">♧</span><span class="nav-text">Alerts & Notifications</span></a><a class="nav-link " href="../reports/reports.html"><span class="nav-icon">▥</span><span class="nav-text">Reports & Analytics</span></a><a class="nav-link active" href="../airport/airport.html"><span class="nav-icon">⌖</span><span class="nav-text">Airport Overview</span></a><a class="nav-link " href="../settings/settings.html"><span class="nav-icon">⚙</span><span class="nav-text">Settings</span></a></nav><div class="nav-bottom"><a class="nav-link" href="../controller-profile/controller-profile.html"><span class="nav-icon">◉</span><span class="nav-text">Controller Profile</span></a><a class="nav-link" href="../login/login.html"><span class="nav-icon">↪</span><span class="nav-text">Logout</span></a></div></aside><main class="main"><header class="topbar"><div class="topbar-title"><strong>Airport Overview</strong>Swarrnim International Airport · Runway 09L</div><div class="top-actions"><input class="search-mini" id="globalSearch" placeholder="⌕  Search flights..." aria-label="Search flights"><a class="icon-btn" href="../alerts/alerts.html" aria-label="Alerts">♧<span class="badge-count" id="unreadCount">3</span></a><a class="profile-chip" href="../controller-profile/controller-profile.html"><span class="avatar">AP</span><span class="profile-copy">Aarav Patel<small>Tower ATC · 09L</small></span></a></div></header><section class="content"><div class="page-heading"><div><div class="eyebrow">RUNWAY 09L · OPERATIONS</div><h1>Airport Overview</h1><p>One airport · one physical runway · one shared request queue</p></div><div class="heading-actions"><span class="pill safe">OPERATIONAL</span></div></div>
-<div class="grid grid-4"><div class="card stat-card"><span class="stat-icon">⌖</span><div><strong>SWI</strong><span>Airport code</span></div></div><div class="card stat-card"><span class="stat-icon">▤</span><div><strong>1</strong><span>Physical runway</span></div></div><div class="card stat-card"><span class="stat-icon">09L</span><div><strong>Runway</strong><span>Active runway</span></div></div><div class="card stat-card"><span class="stat-icon" style="color:var(--green)">●</span><div><strong>Open</strong><span>Airport status</span></div></div></div><div class="grid grid-2 section-gap"><div class="card"><div class="card-header"><div><div class="eyebrow">AIRPORT DIAGRAM</div><h2>Swarrnim International Airport</h2></div><span class="pill safe">1 RUNWAY</span></div><div class="airport-map"><div class="terminal">TERMINAL</div><div class="taxiway"></div><div class="map-runway">09L · SINGLE RUNWAY</div><div class="stand">AIRCRAFT STANDS</div></div><p class="muted">Simplified educational illustration. All operations use Runway 09L.</p></div><div class="card"><div class="card-header"><h2>Airport activity</h2><span class="muted">Demonstration figures</span></div><div class="check-row"><span>Landing requests</span><strong>5</strong></div><div class="check-row"><span>Takeoff requests</span><strong>3</strong></div><div class="check-row"><span>Aircraft waiting</span><strong>8</strong></div><div class="check-row"><span>Runway availability</span><strong style="color:var(--green)">Available</strong></div><div class="notice section-gap">One runway. One shared queue. No live airport data is connected.</div></div></div><footer class="footer-note">RUNWAYIQ · Swarrnim International Airport · Runway 09L <span style="float:right">Educational frontend simulator · Demonstration values only</span></footer></section></main></div></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0B1220">
+    <title>Airport Overview · RUNWAYIQ</title>
+    <link rel="stylesheet" href="airport.css">
+    <script src="airport.js" defer></script>
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar"><a class="brand" href="../../index.html"><img src="../../assets/icons/runwayiq-mark.svg"
+                    alt="RUNWAYIQ"><span class="brand-copy"><strong>RUNWAYIQ</strong><small>SMART AIRPORT
+                        OPS</small></span></a>
+            <div class="nav-label">OPERATIONS</div>
+            <nav class="nav-list"><a class="nav-link " href="../../index.html"><span class="nav-icon">⌂</span><span
+                        class="nav-text">Dashboard</span></a><a class="nav-link " href="../flights/flights.html"><span
+                        class="nav-icon">✈</span><span class="nav-text">Flights &amp; Schedule</span></a><a
+                    class="nav-link " href="../aircraft/aircraft.html"><span class="nav-icon">◎</span><span
+                        class="nav-text">Aircraft Tracking</span></a><a class="nav-link "
+                    href="../runway/runway.html"><span class="nav-icon">▤</span><span class="nav-text">Runway
+                        Monitor</span></a><a class="nav-link " href="../queue/queue.html"><span
+                        class="nav-icon">☷</span><span class="nav-text">Priority Queue</span></a><a class="nav-link "
+                    href="../alerts/alerts.html"><span class="nav-icon">♧</span><span class="nav-text">Alerts &
+                        Notifications</span></a><a class="nav-link " href="../reports/reports.html"><span
+                        class="nav-icon">▥</span><span class="nav-text">Reports & Analytics</span></a><a
+                    class="nav-link active" href="../airport/airport.html"><span class="nav-icon">⌖</span><span
+                        class="nav-text">Airport Overview</span></a><a class="nav-link "
+                    href="../settings/settings.html"><span class="nav-icon">⚙</span><span
+                        class="nav-text">Settings</span></a></nav>
+            <div class="nav-bottom"><a class="nav-link" href="../controller-profile/controller-profile.html"><span
+                        class="nav-icon">◉</span><span class="nav-text">Controller Profile</span></a><a class="nav-link"
+                    href="../login/login.html"><span class="nav-icon">↪</span><span class="nav-text">Logout</span></a>
+            </div>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-title"><strong>Airport Overview</strong>Swarrnim International Airport · Runway 09L
+                </div>
+                <div class="top-actions"><input class="search-mini" id="globalSearch" placeholder="⌕  Search flights..."
+                        aria-label="Search flights"><a class="icon-btn" href="../alerts/alerts.html"
+                        aria-label="Alerts">♧<span class="badge-count" id="unreadCount">3</span></a><a
+                        class="profile-chip" href="../controller-profile/controller-profile.html"><span
+                            class="avatar">AP</span><span class="profile-copy">Aarav Patel<small>Tower ATC ·
+                                09L</small></span></a></div>
+            </header>
+            <section class="content">
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow">RUNWAY 09L · OPERATIONS</div>
+                        <h1>Airport Overview</h1>
+                        <p>One airport · one physical runway · one shared request queue</p>
+                    </div>
+                    <div class="heading-actions"><span class="pill safe">OPERATIONAL</span></div>
+                </div>
+                <div class="grid grid-4">
+                    <div class="card stat-card"><span class="stat-icon">⌖</span>
+                        <div><strong>SWI</strong><span>Airport code</span></div>
+                    </div>
+                    <div class="card stat-card"><span class="stat-icon">▤</span>
+                        <div><strong>1</strong><span>Physical runway</span></div>
+                    </div>
+                    <div class="card stat-card"><span class="stat-icon">09L</span>
+                        <div><strong>Runway</strong><span>Active runway</span></div>
+                    </div>
+                    <div class="card stat-card"><span class="stat-icon" style="color:var(--green)">●</span>
+                        <div><strong>Open</strong><span>Airport status</span></div>
+                    </div>
+                </div>
+                <div class="grid grid-2 section-gap">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="eyebrow">AIRPORT DIAGRAM</div>
+                                <h2>Swarrnim International Airport</h2>
+                            </div><span class="pill safe">1 RUNWAY</span>
+                        </div>
+                        <div class="airport-map">
+                            <div class="terminal">TERMINAL</div>
+                            <div class="taxiway"></div>
+                            <div class="map-runway">09L · SINGLE RUNWAY</div>
+                            <div class="stand">AIRCRAFT STANDS</div>
+                        </div>
+                        <p class="muted">Simplified educational illustration. All operations use Runway 09L.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Airport activity</h2><span class="muted">Demonstration figures</span>
+                        </div>
+                        <div class="check-row"><span>Landing requests</span><strong>5</strong></div>
+                        <div class="check-row"><span>Takeoff requests</span><strong>3</strong></div>
+                        <div class="check-row"><span>Aircraft waiting</span><strong>8</strong></div>
+                        <div class="check-row"><span>Runway availability</span><strong
+                                style="color:var(--green)">Available</strong></div>
+                        <div class="notice section-gap">One runway. One shared queue. No live airport data is connected.
+                        </div>
+                    </div>
+                </div>
+    
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>
